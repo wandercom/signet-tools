@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/site.css";
+---
+<BaseLayout title="Discovery is the beginning. Authority is the boundary. — Signet" description="An editorial on Poppy, capability discovery, Agent-Safe and Signet: tell agents what is possible, then enforce what their owner actually authorized.">
+  <a class="skip-link" href="#main">Skip to content</a><SiteHeader />
+  <main class="docs-main" id="main">
+    <p class="eyebrow">Perspective / November 13, 2026 / Signet</p>
+    <h1>Discovery is the beginning.<br />Authority is the boundary.</h1>
+    <p>An agent cannot use a capability it cannot find. And finding a capability does not mean it has permission to use it. Those are two different problems. A useful agent ecosystem needs to solve both.</p>
+    <p>Publish what a service can do. State the access, inputs, prerequisites, limits and effects up front. Let the person's chosen agent make the plan. Then enforce the permission at the point where the action happens.</p>
+
+    <h2>A welcome arrival: Poppy.</h2>
+    <p><a href="https://personalagentprotocol.org/docs/1.0/spec">Poppy, the Personal Agent Protocol</a>, describes how personal agents discover and interact with companies. Sierra and Meta introduced it, with Shopify among the launch partners. Its well-known manifest exposes channels and capabilities; its skills can explain prerequisites, call order and expected results before a task begins. It also accommodates APIs, browsers and company-agent conversations.</p>
+    <p>That is welcome progress. It gives the industry a concrete way to discuss a problem that is not solved by making models more persuasive: can an agent discover what is possible, what is required and where to start?</p>
+    <p>Poppy goes beyond discovery. With its optional <a href="https://personalagentprotocol.org/docs/1.0/extensions/operations">Operations extension</a>, a company proposes exact terms for an action. The personal agent asks the user to approve those terms or approves them under an instruction the user already gave. The company relies on the agent's statement of approval and must perform the operation at most once. Independently signed user approval is future work.</p>
+
+    <h2>The direction came before the announcement.</h2>
+    <p>Jeremy McEntire's own dated design records, retained in his working archive, explored this separation earlier in 2026. The February 27 Signet whitepaper described well-known discovery of requirements and a capability-request endpoint. In a March 26 design conversation, he called for data and capabilities with restrictions and requirements declared up front, including reads, writes and notifications, with Signet supplying the required credentials.</p>
+    <p>By November 4, his essay <em>Why Your Agent Should Not Talk to Mine</em> argued for typed, scoped business capabilities and declared effects, rather than making another conversational agent the mandatory interpreter between a person and a service.</p>
+    <p>This is a chronology of the project's thinking, not a claim to have invented discovery or evidence that Poppy borrowed from it. The earlier whitepaper and conversations are design records, not proof that a complete product shipped then.</p>
+
+    <h2>Three questions, three different jobs.</h2>
+    <h3>Discovery: what can this service do?</h3>
+    <p>Poppy makes a company's interaction surface discoverable. A useful declaration lets an agent understand the task, access requirements and available channels before committing to a workflow.</p>
+    <h3>Authorization: is this request allowed?</h3>
+    <p><a href="https://github.com/jmcentire/agent-safe/blob/v0.3.0/README.md">Agent-Safe</a> puts portable policy in signed capability tokens through Safe Policy Lisp (SPL). The receiving service verifies the token and evaluates the request locally. A delegated token can narrow the grant. This tells the service whether a request falls within the grant, not whether the user approved these exact terms.</p>
+    <p><a href="https://www.openpolicyagent.org/docs/integration#integrating-with-the-go-api">OPA</a> and <a href="https://github.com/cedar-policy/cedar/blob/main/cedar-policy/README.md">Cedar</a> can also evaluate policies in-process. What distinguishes Agent-Safe here is that the policy travels with the signed capability, so the recipient can evaluate it without fetching that policy for the request.</p>
+    <p>Local evaluation is not a substitute for trusted inputs, correct signature and proof verification, replay protection or reliable state. A shared spending limit, for example, cannot be made safe merely by evaluating the same expression independently on two machines.</p>
+    <h3>Personal authority: who decides the limits?</h3>
+    <p><a href="/concept/">Signet</a> proposes reusable personal rules across services. Which agent may act, for which task, using which assets, under which rules? Standing permission, a one-time purchase exception and permission to change a rule must remain separate. An agent's explanation cannot expand its authority.</p>
+    <p>The design binds rules and assets into bounded task assignments. The local prototype includes exact signed approvals, single-use state and owner review. That is not yet a deployed service that governs every action an agent can take.</p>
+
+    <h2>Where we take a stronger position.</h2>
+    <p>Conversation can be a useful interface. It should not be the only way to discover or execute an authoritative business operation. A company can expose structured capabilities with stable identifiers, explicit requirements and inspectable outcomes. Its own agent can be a client of that same surface.</p>
+    <p>The personal agent then does the interpretation and planning with the person's context. The business system validates and executes. The owner's authority remains separate from both. Discovery tells the agent where to go; it does not turn a company's instructions into the owner's consent.</p>
+    <p>Poppy's API channel is compatible with that direction. Its broader support for conversational channels is a difference in emphasis, not a reason to pretend it lacks structured discovery. Likewise, combining Poppy with Signet or Agent-Safe is a possible architecture, not an integration we have shipped.</p>
+
+    <div class="boundary-note">
+      <h2>Design is not deployment.</h2>
+      <p>Signet remains a preserved research prototype, with further implementation paused. Provider execution, protected deployment and end-to-end purchasing remain unfinished. Agent-Safe is a separate implementation project. Proposed hardening is under evaluation, not a released guarantee. Signet's <a href="https://github.com/jmcentire/signet/blob/b0515f02757f31e99eba3ea5a0581351741d72b9/docs/prototype-status.md">published prototype status</a> documents remaining safety and integration work. Neither should be represented as production-ready merely because its local tests or policy evaluator work.</p>
+      <p>No partnership, endorsement, protocol conformance or interoperability certification is claimed. The comparison is between published specifications, inspectable source and the project’s dated design records, not between two finished consumer services.</p>
+    </div>
+    <h2>The next question is better.</h2>
+    <p>It is good to see capability discovery becoming a shared concern. Now ask the harder question: after an agent finds the capability, can the person know exactly what they authorized, and can the system enforce exactly that?</p>
+    <p><strong>Your agent. Your authority. Not just a better route to somebody else's interface.</strong></p>
+    <h2>Sources and implementation boundaries</h2>
+    <ul>
+      <li><a href="https://personalagentprotocol.org/docs/1.0/spec">Poppy 1.0 specification</a>: discovery and manifest (§3), company guidance and skills (§9), including prerequisites and unmet-goal feedback. The retrieved document labels itself Draft 1.0.</li>
+      <li><a href="https://sierra.ai/blog/introducing-personal-agent-protocol">Sierra's introduction</a> and <a href="https://sierra.ai/personal-agent-protocol">protocol overview</a>.</li>
+      <li><a href="https://personalagentprotocol.org/docs/1.0/extensions/operations">Poppy Operations extension</a>: exact-terms approval, at-most-once execution, and what the provider can verify (§§5, 7, 8.1).</li>
+      <li><a href="https://github.com/jmcentire/agent-safe/blob/v0.3.0/README.md">Agent-Safe v0.3.0</a> and <a href="https://github.com/jmcentire/signet/blob/main/docs/prototype-status.md">Signet prototype status</a>. Consult current source and security guidance before relying on either.</li>
+      <li><a href="https://github.com/jmcentire/signet/blob/main/docs/open-work.md">Signet's open work</a> and <a href="/start/">integration orientation</a>.</li>
+    </ul>
+  </main><SiteFooter />
+</BaseLayout>

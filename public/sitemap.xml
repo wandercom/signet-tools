@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://signet.tools/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -10,4 +10,5 @@
   <url><loc>https://signet.tools/start/</loc><lastmod>2026-10-11</lastmod></url>
   <url><loc>https://signet.tools/privacy/</loc><lastmod>2026-10-11</lastmod></url>
   <url><loc>https://signet.tools/demo/</loc></url>
+  <url><loc>https://signet.tools/discovery-and-authority/</loc><lastmod>2026-11-13</lastmod></url>
 </urlset>

@@ -62,3 +62,15 @@ open work live in the product docs. Do not promise a launch, universal browser
 enforcement, live platform/provider integration, raw-secret expiry or external
 endorsement. Keep creator attribution and dated revision context. Existing
 interactive scenarios remain fictional; no new product behavior is added here.
+
+## November 13 editorial
+
+`/discovery-and-authority/` compares Poppy discovery and exact-terms approval,
+Agent-Safe's locally verified signed policy, and Signet's proposed reusable
+personal rules. It is editorial, not a change in product release status.
+Sources reviewed include Agent-Safe v0.3.0 and Signet `b0515f0`.
+Proposed Agent-Safe hardening is not represented as shipped. Poppy Operations
+§8.1 distinguishes agent-asserted approval from future signed-user approval;
+its exact-terms and at-most-once provisions are acknowledged. No partnership,
+influence or protocol-conformance claim is made. Dated private design records
+are described as records, not as publicly shipped software or proof of priority.

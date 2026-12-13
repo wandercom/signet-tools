@@ -40,3 +40,8 @@ issuance remains disabled. Source availability depends on publication of this re
 The homepage is fictional and grants no access. /demo/ is a separate legacy
 capabilities-manifest walkthrough with an optional real external checkout.
 License: MIT OR Apache-2.0. Attribution records contribution, not exclusivity.
+
+Editorial (2026-11-13): https://signet.tools/discovery-and-authority/
+Compares Poppy discovery and exact-terms approval, Agent-Safe's locally verified
+signed policy, and Signet's proposed reusable personal rules. No shipped
+interoperability, affiliation or production-readiness claim.
