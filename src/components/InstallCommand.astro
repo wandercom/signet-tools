@@ -1,0 +1,24 @@
+---
+interface Props {
+  command: string;
+  label: string;
+}
+const { command, label } = Astro.props;
+---
+<div class="install-command"><code>{command}</code><button type="button" data-copy-command={command} aria-label={`Copy the ${label} command`}>Copy</button><span role="status" class="sr-only"></span></div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-command]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const status = button.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyCommand!);
+        button.textContent = "Copied";
+        status.textContent = "Command copied.";
+        setTimeout(() => { button.textContent = "Copy"; }, 2000);
+      } catch {
+        button.textContent = "Select to copy";
+        status.textContent = "Copy unavailable. Select the command to copy it.";
+      }
+    });
+  });
+</script>

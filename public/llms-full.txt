@@ -52,3 +52,9 @@ https://github.com/jmcentire/signet/blob/main/SECURITY.md
 Preserved local evaluation only: build from the relevant source revision and use
 signet preview-serve for read-only MCP evaluation or signet owner-preview for
 fictional UI. Do not treat an install command as production custody readiness.
+
+## Also on this site
+
+- signet-eval, released: https://signet.tools/signet-eval/ (source: https://github.com/wandercom/signet-eval). Checks an AI agent's tool calls against written rules before they run. No language model decides. A guardrail for cooperative agents, not a sandbox.
+- Agent-Safe, released: https://signet.tools/agent-safe/ (source: https://github.com/jmcentire/agent-safe). SPL, a small policy language that travels inside a signed capability token and is evaluated where the request arrives.
+- Tessera, early open-source format with no tagged release: https://signet.tools/tessera/ (source: https://github.com/wandercom/tessera). A document that carries its data, rules, history and signatures, so anyone can replay and check it.
