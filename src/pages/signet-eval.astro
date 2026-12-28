@@ -38,10 +38,10 @@ const repo = "https://github.com/wandercom/signet-eval";
     </dl><p>Timings are the project's own, published in its <a href={`${repo}#performance`}>README</a>.</p></section>
 
     <section class="section" aria-labelledby="how-title">
-      <div class="section-heading"><h2 id="how-title">Rules a person can read. Decisions a machine can't argue with.</h2><p>You write rules in a short text file. They are read in order and the first match wins, so the same call always gets the same answer.</p></div>
+      <div class="section-heading"><h2 id="how-title">Rules a person can read. Decisions a machine can't argue with.</h2><p>You write rules in a short text file. They are read in order and the first match wins, so the same rules and the same history always give the same answer.</p></div>
       <div class="architecture-grid">
         <article><h3>Stop the expensive mistake.</h3><p>Deleting files, formatting disks and piping a download into a shell are blocked by default. Force pushes stop and ask.</p></article>
-        <article><h3>Set a budget and mean it.</h3><p>Spending rules look at the running total, including the purchase about to happen. An agent can't edge past a limit in small steps.</p></article>
+        <article><h3>Cap a single purchase.</h3><p>A rule can read the amount in a call and block or ask above the limit you set.</p></article>
         <article><h3>Lock the locks.</h3><p>The rules that protect signet-eval itself can't be edited, removed or reordered by the agent, even through its own management server.</p></article>
         <article><h3>Require the step before.</h3><p>A rule can insist that something happened first, such as a search of past decisions before a file is edited.</p></article>
         <article><h3>Keep secrets out of commands.</h3><p>Name the secrets you care about. A call that carries one in plain text stops and asks.</p></article>
@@ -51,19 +51,20 @@ const repo = "https://github.com/wandercom/signet-eval";
 
     <section class="platform-section" id="install" aria-labelledby="install-title"><div class="platform-inner">
       <div class="platform-pitch"><h2 id="install-title">One small program. Your own rules.</h2><p>Install it, connect the hook your agent already offers, and keep the default rules or write your own.</p><a class="button" href={`${repo}#quick-start`}>Set up your agent</a></div>
-      <div class="integration-steps"><InstallCommand command="cargo install signet-eval" label="install" />
-        <pre class="tool-code" tabindex="0" aria-label="An example rule" style="margin-top:22px"><code>{`- name: books_limit
+      <div class="integration-steps"><InstallCommand command="cargo install --git https://github.com/wandercom/signet-eval" label="install" />
+        <p class="example-note">This builds the current source, which this page describes. The version on crates.io is older and leaves some of it out.</p>
+        <pre class="tool-code" tabindex="0" aria-label="An example rule" style="margin-top:22px"><code>{`- name: purchase_limit
   tool_pattern: ".*purchase.*"
   conditions:
-    - "param_eq(category, 'books')"
-    - "spend_plus_amount_gt('books', amount, 200)"
+    - "param_gt(amount, 200)"
   action: DENY
-  reason: "Books limit ($200) exceeded"`}</code></pre>
+  reason: "Purchases over $200 are blocked"`}</code></pre>
       </div>
     </div></section>
 
     <section class="section status-section" aria-labelledby="status-title"><div><h2 id="status-title">A seatbelt, and proud of it.</h2><p>It protects a cooperative agent from an honest mistake. It isn't a cage for a hostile one, and we say so because the difference matters.</p></div><div class="status-list">
-      <div><span class="status-pill">Works now</span><p>Allow, block, ask, required steps, spending limits, secret masking, an encrypted vault, locked rules and a management server, with setup for five hosts.</p></div>
+      <div><span class="status-pill">Works now</span><p>Allow, block, ask, required steps, limits on a single call, secret masking, an encrypted vault, locked rules and a management server, with setup for five hosts.</p></div>
+      <div><span class="status-pill planned">Known gap</span><p>Running totals of spending across several calls aren't reliable yet. Set a limit on each call instead.</p></div>
       <div><span class="status-pill planned">In early access</span><p>A deeper Claude integration that uses function hooks. It is off unless you turn it on.</p></div>
       <div><span class="status-pill planned">What it can't do</span><p>It runs with the same access as the agent. A determined program can hide a command inside another one. For that risk, put the agent in a container or a separate account as well.</p></div>
       <a class="text-link" href={`${repo}#security-model`}>Read the full security model</a></div></section>

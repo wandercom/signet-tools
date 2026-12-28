@@ -43,8 +43,8 @@ const repo = "https://github.com/jmcentire/agent-safe";
   (<= (get req "amount") 50)
   (member (get req "recipient") allowed_recipients)
   (before now "2027-01-31T00:00:00Z")
-  (dpop_ok?))        `}<i>; the caller holds the key this token was made for</i></code></pre>
-      <p class="example-note">This is SPL, a policy language small enough to read in one sitting. Policies always finish, never reach the network, and give the same answer every time.</p>
+  (dpop_ok?))`}</code></pre>
+      <p class="example-note">The last line checks that the caller holds the key this token was made for. This is SPL, a policy language small enough to read in one sitting. Policies always finish, never reach the network, and give the same answer every time.</p>
     </section>
 
     <section class="section is-tight" aria-labelledby="tech-title">

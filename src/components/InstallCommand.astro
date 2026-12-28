@@ -16,6 +16,7 @@ const { command, label } = Astro.props;
         status.textContent = "Command copied.";
         setTimeout(() => { button.textContent = "Copy"; }, 2000);
       } catch {
+        button.textContent = "Select to copy";
         status.textContent = "Copy unavailable. Select the command to copy it.";
       }
     });

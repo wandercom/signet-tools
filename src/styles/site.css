@@ -675,6 +675,7 @@ h2 {
   font-size:14px;
 }
 .integration-steps {
+  min-width:0;
   padding-top:12px;
 }
 .integration-steps article {
@@ -1590,7 +1591,7 @@ select:focus-visible {
   gap:4px 16px;
   align-items:baseline;
 }
-.check-row:first-of-type {
+.pass-heading + .check-row {
   margin-top:18px;
 }
 .check-row code {
