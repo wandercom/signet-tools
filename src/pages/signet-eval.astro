@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import InstallCommand from "../components/InstallCommand.astro";
+import "../styles/site.css";
+const repo = "https://github.com/wandercom/signet-eval";
+---
+<BaseLayout describesSignet={false} title="signet-eval — Your agent asks before it acts" description="signet-eval checks every tool call an AI coding agent makes against rules you wrote, before the call runs. No language model decides. Works with Claude Code, Codex, Antigravity, Cursor and Muse Code.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main">
+    <section class="hero hero-tool" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Your agent moves fast. Your rules move first.</h1>
+        <p class="hero-deck">Every tool call is checked against rules you wrote, before it runs.</p>
+        <p class="hero-description">signet-eval sits between a coding agent and your machine. It allows the call, blocks it, or stops to ask you. No language model takes part in the decision, so nobody can talk it round.</p>
+        <div class="hero-actions"><a class="button" href="#install">Install signet-eval</a><a class="text-link" href={repo}>Read the source</a></div>
+        <p class="hero-credit"><span>Released · Open source, MIT</span></p>
+      </div>
+      <div class="authority-map" aria-label="Decisions from the default rules">
+        <div class="map-top"><span>What the default rules say</span><span class="map-note">Default policy</span></div>
+        <div class="authority-pass"><div class="pass-heading"><span class="pass-brand">signet-eval</span><span>Before each call</span></div>
+          <div class="check-row"><code>npm test</code><b class="is-yes">Allow</b><small>Nothing in the rules stops it.</small></div>
+          <div class="check-row"><code>git push --force</code><b>Ask</b><small>You decide, once, for this call.</small></div>
+          <div class="check-row"><code>rm -rf build</code><b class="is-no">Block</b><small>Deletion is off until you allow it.</small></div>
+          <div class="check-row"><code>edit ~/.signet/policy.yaml</code><b class="is-no">Block</b><small>The agent can't change its own rules.</small></div>
+        </div>
+        <p class="map-caption">These follow the default policy in the repository. Some hosts turn “ask” into a block.</p>
+      </div>
+    </section>
+
+    <section class="figures" aria-label="Measured figures"><dl>
+      <div><dt>25 ms</dt><dd>for a whole check, from start to answer</dd></div>
+      <div><dt>14 to 63 μs</dt><dd>to evaluate the rules themselves</dd></div>
+      <div><dt>5 hosts</dt><dd>Claude Code, Codex, Antigravity, Cursor and Muse Code</dd></div>
+      <div><dt>0 models</dt><dd>in the path that decides</dd></div>
+    </dl><p>Timings are the project's own, published in its <a href={`${repo}#performance`}>README</a>.</p></section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-heading"><h2 id="how-title">Rules a person can read. Decisions a machine can't argue with.</h2><p>You write rules in a short text file. They are read in order and the first match wins, so the same call always gets the same answer.</p></div>
+      <div class="architecture-grid">
+        <article><h3>Stop the expensive mistake.</h3><p>Deleting files, formatting disks and piping a download into a shell are blocked by default. Force pushes stop and ask.</p></article>
+        <article><h3>Set a budget and mean it.</h3><p>Spending rules look at the running total, including the purchase about to happen. An agent can't edge past a limit in small steps.</p></article>
+        <article><h3>Lock the locks.</h3><p>The rules that protect signet-eval itself can't be edited, removed or reordered by the agent, even through its own management server.</p></article>
+        <article><h3>Require the step before.</h3><p>A rule can insist that something happened first, such as a search of past decisions before a file is edited.</p></article>
+        <article><h3>Keep secrets out of commands.</h3><p>Name the secrets you care about. A call that carries one in plain text stops and asks.</p></article>
+        <article><h3>Fit the rule to the model.</h3><p>Reserve a sensitive tool for the models you trust with it, and leave the rest of the work open.</p></article>
+      </div>
+    </section>
+
+    <section class="platform-section" id="install" aria-labelledby="install-title"><div class="platform-inner">
+      <div class="platform-pitch"><h2 id="install-title">One small program. Your own rules.</h2><p>Install it, connect the hook your agent already offers, and keep the default rules or write your own.</p><a class="button" href={`${repo}#quick-start`}>Set up your agent</a></div>
+      <div class="integration-steps"><InstallCommand command="cargo install signet-eval" label="install" />
+        <pre class="tool-code" tabindex="0" aria-label="An example rule" style="margin-top:22px"><code>{`- name: books_limit
+  tool_pattern: ".*purchase.*"
+  conditions:
+    - "param_eq(category, 'books')"
+    - "spend_plus_amount_gt('books', amount, 200)"
+  action: DENY
+  reason: "Books limit ($200) exceeded"`}</code></pre>
+      </div>
+    </div></section>
+
+    <section class="section status-section" aria-labelledby="status-title"><div><h2 id="status-title">A seatbelt, and proud of it.</h2><p>It protects a cooperative agent from an honest mistake. It isn't a cage for a hostile one, and we say so because the difference matters.</p></div><div class="status-list">
+      <div><span class="status-pill">Works now</span><p>Allow, block, ask, required steps, spending limits, secret masking, an encrypted vault, locked rules and a management server, with setup for five hosts.</p></div>
+      <div><span class="status-pill planned">In early access</span><p>A deeper Claude integration that uses function hooks. It is off unless you turn it on.</p></div>
+      <div><span class="status-pill planned">What it can't do</span><p>It runs with the same access as the agent. A determined program can hide a command inside another one. For that risk, put the agent in a container or a separate account as well.</p></div>
+      <a class="text-link" href={`${repo}#security-model`}>Read the full security model</a></div></section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

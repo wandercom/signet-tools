@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import InstallCommand from "../components/InstallCommand.astro";
+import "../styles/site.css";
+const repo = "https://github.com/wandercom/tessera";
+---
+<BaseLayout describesSignet={false} title="Tessera — The document proves itself" description="A Tessera document carries its data, its rules, its full history and its signatures in one file. Anyone can replay it and check every step, offline, with no server and no blockchain.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main">
+    <section class="hero hero-tool" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">The document proves itself.</h1>
+        <p class="hero-deck">You can cheat. You can't hide it.</p>
+        <p class="hero-description">A Tessera document holds its data, its rules, every change ever made and who signed each one. Hand it to anyone. They can replay the whole story and check it, with nothing but the file.</p>
+        <div class="hero-actions"><a class="button" href="#try">Try the examples</a><a class="text-link" href={repo}>Read the source</a></div>
+        <p class="hero-credit"><span>Early version · Open source, MIT or Apache 2.0</span></p>
+      </div>
+      <div class="authority-map" aria-label="An invented agreement with its history">
+        <div class="map-top"><span>One agreement, one file</span><span class="map-note">Invented example</span></div>
+        <div class="authority-pass"><div class="pass-heading"><span class="pass-brand">agreement</span><span>Replayed from the start</span></div>
+          <div class="check-row"><code>propose · 30 days</code><b class="is-yes">Valid</b><small>Signed by the vendor.</small></div>
+          <div class="check-row"><code>counter · 45 days</code><b class="is-yes">Valid</b><small>Signed by the client.</small></div>
+          <div class="check-row"><code>accept</code><b class="is-yes">Valid</b><small>Signed by the vendor. You can't accept your own offer.</small></div>
+          <div class="check-row"><code>edit · 60 days</code><b class="is-no">Broken</b><small>Changed after acceptance. Every reader can tell.</small></div>
+        </div>
+        <p class="map-caption">Based on the contract example in the repository, with invented terms.</p>
+      </div>
+    </section>
+
+    <section class="figures" aria-label="Tessera at a glance"><dl>
+      <div><dt>1 file</dt><dd>holds the data, rules, history and signatures</dd></div>
+      <div><dt>0 servers</dt><dd>needed to check it, and no blockchain</dd></div>
+      <div><dt>~650 lines</dt><dd>of chess rules running inside one example document</dd></div>
+      <div><dt>130+ tests</dt><dd>listed across the workspace</dd></div>
+    </dl><p>Line and test counts come from the project's <a href={`${repo}#quick-start`}>README</a>.</p></section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-heading"><h2 id="how-title">Trust the file, whoever sent it.</h2><p>Most records are true because a company says so. When the company closes, changes its mind or disagrees with you, the proof goes with it. Tessera keeps the proof in the record.</p></div>
+      <div class="architecture-grid">
+        <article><h3>Every change is signed.</h3><p>Each person signs their own changes. The chain links them in order, so a missing or altered step breaks it.</p></article>
+        <article><h3>The rules come along.</h3><p>A document can carry its own logic: whose turn it is, what counts as acceptance, what can't happen after checkmate.</p></article>
+        <article><h3>You decide what runs.</h3><p>Rules run in a sandbox with fixed limits. Allow them for everyone, only for signers you trust, or not at all.</p></article>
+      </div>
+    </section>
+
+    <section class="principle-band" aria-labelledby="name-title"><div class="band-inner"><h2 id="name-title">A two-thousand-year-old idea, in software.</h2><div class="band-columns"><p>Romans broke a token in two between host and guest. Years later the halves still fit, and the fit was the proof. Nobody had to be asked.</p><p>The <em>tessera hospitalis</em> gave this project its name. The file you hold and the history inside it either fit together or they don't.</p></div></div></section>
+
+    <section class="platform-section" id="try" aria-labelledby="try-title"><div class="platform-inner">
+      <div class="platform-pitch"><h2 id="try-title">Play a game that can't be faked.</h2><p>Two examples come with the source. One is a full game of chess whose rules live inside the document. The other is a contract, negotiated and accepted by two parties.</p><a class="button" href={`${repo}#quick-start`}>Get the source</a><a class="source-link" href={`${repo}/blob/main/SPEC.md`}>Read the format</a></div>
+      <div class="integration-steps" style="display:grid;gap:14px;align-content:start">
+        <InstallCommand command="git clone https://github.com/wandercom/tessera" label="clone" />
+        <InstallCommand command="cd tessera && cargo run --bin chess" label="chess example" />
+        <InstallCommand command="cargo run --bin contract" label="contract example" />
+      </div>
+    </div></section>
+
+    <section class="section status-section" aria-labelledby="status-title"><div><h2 id="status-title">Early, open and readable.</h2><p>The format and engine work in the repository. It has no packaged release yet, so expect details to change.</p></div><div class="status-list">
+      <div><span class="status-pill">Works now</span><p>Building, signing, replaying and checking documents in two file formats, JSON and CBOR, with rules embedded and several signers.</p></div>
+      <div><span class="status-pill planned">Planned</span><p>Running it in a web browser. There is no date for a packaged release.</p></div>
+      <div><span class="status-pill planned">What it can't do</span><p>It shows that a change was made and who signed it. It can't stop someone from making one, or tell you whether what they signed was wise.</p></div>
+      <a class="text-link" href={`${repo}/blob/main/SPEC.md`}>Read the specification</a></div></section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
