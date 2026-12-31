@@ -14,12 +14,14 @@ the interactive examples show the difference between routine permission, an
 exception, and a one-time rule change. The signet mark is a project identity, not a seal of
 external certification.
 
-- Cloud base: `#f4f6fb`; white surfaces: `#ffffff`.
-- Navy ink and authority pass: `#18274b`.
-- Iris interactive accent: `#514bc2`.
-- Periwinkle boundary: `#dce1fb`; mint permitted disclosure: `#cdf0dc`.
-- Instrument Sans carries both large, tightly set headlines and readable body
-  text. DM Mono is reserved for actual commands and code.
+- Signet shares one look with the other .tools sites, set by labs.wander.com. The
+  values come from `src/styles/labs-tokens.css`, which Hylonome generates and nobody
+  edits by hand, through `src/styles/family.css`, which is the same in every site.
+- White page, light grey panels, near-black ink and a black authority pass. Green and
+  red only mark an allowed or refused result.
+- Instrument Sans, served from this site, in two weights: 450 for text and 550 for
+  headings. The system monospace font is reserved for actual commands and code.
+- One row above the header links the sister sites and marks the current one.
 - Use generous asymmetrical two-column sections on desktop and a linear reading
   order on mobile. Round the pass, diagrams and controls according to their role.
 - Keep motion optional, focus visible, and essential content readable without JS.
@@ -27,8 +29,8 @@ external certification.
 The previous engraved `seal.svg` remains available as a legacy asset. The
 current mark is the selected E1 “Soft crest”: a solid shield inside four rounded
 corner brackets. Preserve its exact geometry in `public/mark.svg`. The SVG
-favicon uses iris on light tabs and periwinkle on dark tabs. The ICO contains
-16, 32 and 48 pixel versions on white for legibility on either tab theme.
+favicon is black on light tabs and white on dark tabs. The ICO contains 16, 32 and
+48 pixel versions on white for legibility on either tab theme.
 Website marks use square dimensions, matching the artwork’s viewBox. Avoid generic certification badges, fabricated
 metrics or customer logos. Preserve factual author attribution in hero, creator
 section, footer, README and metadata.

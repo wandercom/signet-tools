@@ -197,10 +197,10 @@ export default function BookPurchaseDemo() {
       <div className="border-b border-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-gold" />
-          <span className="font-mono text-xs uppercase tracking-widest text-gold">
+          <span className="font-mono text-xs text-gold">
             Agent Demo
           </span>
-          <span className="font-mono text-[10px] text-muted ml-2">
+          <span className="font-mono text-xs text-muted ml-2">
             Buying a book through a capabilities manifest
           </span>
         </div>
@@ -208,7 +208,7 @@ export default function BookPurchaseDemo() {
           {!isRunning && !completed && (
             <button
               onClick={runDemo}
-              className="px-4 py-1.5 bg-gold text-background font-semibold text-xs rounded-lg hover:bg-gold-bright transition-colors cursor-pointer"
+              className="px-4 py-1.5 bg-gold text-background font-medium text-sm rounded-full min-h-11 hover:bg-gold-bright transition-colors cursor-pointer"
             >
               Run Demo
             </button>
@@ -216,7 +216,7 @@ export default function BookPurchaseDemo() {
           {completed && (
             <button
               onClick={reset}
-              className="px-4 py-1.5 border border-border text-secondary text-xs rounded-lg hover:border-border-bright hover:text-foreground transition-colors cursor-pointer"
+              className="px-4 py-1.5 border border-border text-secondary text-sm rounded-full min-h-11 hover:border-border-bright hover:text-foreground transition-colors cursor-pointer"
             >
               Reset
             </button>
@@ -230,7 +230,6 @@ export default function BookPurchaseDemo() {
           {STEPS.map((step, i) => {
             const isActive = i === currentStep;
             const isDone = i < currentStep;
-            const isPending = i > currentStep;
 
             return (
               <div
@@ -238,15 +237,11 @@ export default function BookPurchaseDemo() {
                 className={`flex items-start gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 ${
                   isActive
                     ? "bg-gold/[0.08] border border-gold/20"
-                    : isDone
-                      ? "opacity-60"
-                      : isPending
-                        ? "opacity-30"
-                        : ""
+                    : ""
                 }`}
               >
                 <div
-                  className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-[10px] font-bold transition-colors ${
+                  className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-medium transition-colors ${
                     isActive
                       ? "bg-gold text-background"
                       : isDone
@@ -258,13 +253,13 @@ export default function BookPurchaseDemo() {
                 </div>
                 <div>
                   <div
-                    className={`font-mono text-xs font-semibold ${
+                    className={`font-mono text-xs font-medium ${
                       isActive ? "text-gold" : "text-foreground"
                     }`}
                   >
                     {step.label}
                   </div>
-                  <div className="text-[11px] text-muted leading-snug">
+                  <div className="text-xs text-muted leading-snug">
                     {step.description}
                   </div>
                 </div>
@@ -294,7 +289,7 @@ export default function BookPurchaseDemo() {
                   </code>{" "}
                   manifest
                 </p>
-                <p className="text-muted/60 text-xs mt-4">
+                <p className="text-muted text-xs mt-4">
                   No custom integration. No API documentation. No prior knowledge.
                 </p>
               </motion.div>
@@ -308,7 +303,7 @@ export default function BookPurchaseDemo() {
               >
                 {/* Action line */}
                 <div className="mb-4">
-                  <span className="font-mono text-[10px] text-muted block mb-1">
+                  <span className="font-mono text-xs text-muted block mb-1">
                     {STEPS[currentStep].highlight === "write"
                       ? "WRITE"
                       : STEPS[currentStep].highlight === "payment"
@@ -337,7 +332,7 @@ export default function BookPurchaseDemo() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.08, duration: 0.2 }}
                     >
-                      <code className="font-code text-xs text-secondary block whitespace-pre">
+                      <code className="font-code text-xs text-secondary block whitespace-pre-wrap wrap-anywhere">
                         {line || "\u00A0"}
                       </code>
                     </motion.div>
@@ -350,14 +345,14 @@ export default function BookPurchaseDemo() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5 }}
-                    className="mt-3 text-[11px] text-muted"
+                    className="mt-3 text-xs text-muted"
                   >
                     Source:{" "}
                     <a
                       href="https://cageandmirror.com/.well-known/capabilities.yaml"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gold hover:underline"
+                      className="text-gold underline! underline-offset-4"
                     >
                       cageandmirror.com/.well-known/capabilities.yaml
                     </a>
@@ -380,11 +375,11 @@ export default function BookPurchaseDemo() {
               </p>
               <button
                 onClick={executePurchase}
-                className="px-6 py-2.5 bg-gold text-background font-semibold text-sm rounded-lg hover:bg-gold-bright hover:shadow-[0_0_30px_rgba(201,162,39,0.3)] transition-all cursor-pointer"
+                className="px-6 py-2.5 bg-gold text-background font-medium text-sm rounded-lg hover:bg-gold-bright transition-all cursor-pointer"
               >
                 Buy the Book (Live Checkout)
               </button>
-              <p className="text-muted text-[11px] mt-2">
+              <p className="text-muted text-xs mt-2">
                 This calls the real checkout endpoint. Stripe handles payment.
               </p>
             </motion.div>
@@ -393,19 +388,19 @@ export default function BookPurchaseDemo() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-border px-6 py-3 bg-code-bg flex items-center justify-between">
-        <p className="font-mono text-[11px] text-muted">
+      <div className="border-t border-border px-6 py-3 bg-code-bg flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <p className="font-mono text-xs text-muted">
           Spec:{" "}
           <a
             href="https://perardua.dev/specs/capabilities"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gold hover:underline"
+            className="text-gold underline! underline-offset-4"
           >
             perardua.dev/specs/capabilities
           </a>
         </p>
-        <p className="font-mono text-[11px] text-muted">
+        <p className="font-mono text-xs text-muted">
           {currentStep >= 0 && !completed && (
             <span>
               Step {currentStep + 1} of {STEPS.length}
