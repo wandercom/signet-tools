@@ -1,38 +1,38 @@
 @import "tailwindcss";
 @import "./family.css";
 
-@theme {
-  --font-weight-normal: 450;
-  --font-weight-medium: 550;
-  --color-background: #ffffff;
-  --color-surface: #f7f7f7;
-  --color-card: #ffffff;
-  --color-card-hover: #f7f7f7;
-  --color-border: #eaeaea;
-  --color-border-bright: #4a4a4a;
-  --color-foreground: #202020;
-  --color-secondary: #323232;
-  --color-muted: #4a4a4a;
-  --color-dim: #4a4a4a;
-  --color-gold: #000000;
-  --color-gold-dim: #f0f0f0;
-  --color-gold-bright: #323232;
-  --color-tier1: #202020;
-  --color-tier1-dim: #f7f7f7;
-  --color-tier2: #202020;
-  --color-tier2-dim: #f7f7f7;
+@theme inline {
+  --font-weight-normal: var(--f-normal);
+  --font-weight-medium: var(--f-medium);
+  --color-background: var(--f-paper);
+  --color-surface: var(--f-panel);
+  --color-card: var(--f-paper);
+  --color-card-hover: var(--f-panel);
+  --color-border: var(--f-rule);
+  --color-border-bright: var(--kd-labs-nightRule);
+  --color-foreground: var(--f-ink);
+  --color-secondary: var(--f-quiet);
+  --color-muted: var(--kd-labs-nightRule);
+  --color-dim: var(--kd-labs-nightRule);
+  --color-gold: var(--f-black);
+  --color-gold-dim: var(--kd-labs-moon);
+  --color-gold-bright: var(--f-quiet);
+  --color-tier1: var(--f-ink);
+  --color-tier1-dim: var(--f-panel);
+  --color-tier2: var(--f-ink);
+  --color-tier2-dim: var(--f-panel);
   --color-tier3: #b3261e;
   --color-tier3-dim: #fdf0ef;
-  --color-code-bg: #f7f7f7;
-  --color-code-kw: #000000;
+  --color-code-bg: var(--f-panel);
+  --color-code-kw: var(--f-black);
   --color-code-str: #26563d;
-  --color-code-num: #323232;
-  --color-code-comment: #4a4a4a;
+  --color-code-num: var(--f-quiet);
+  --color-code-comment: var(--kd-labs-nightRule);
   --color-allow: #26563d;
   --color-deny: #b3261e;
-  --font-display: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--f-sans);
+  --font-mono: var(--f-mono);
+  --font-code: var(--f-mono);
 }
 
 html {
@@ -45,7 +45,6 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   -webkit-font-smoothing: antialiased;
-  font-weight: 450;
   line-height: 1.5;
 }
 

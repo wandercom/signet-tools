@@ -39,8 +39,11 @@ button,a {
   -webkit-tap-highlight-color: transparent;
 }
 a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible {
-  outline: 3px solid var(--kd-labs-nightRule);
+  outline: 3px solid var(--ink);
   outline-offset: 5px;
+}
+.install-command :focus-visible,.tool-code :focus-visible {
+  outline-color: var(--f-chalk);
 }
 ::selection {
   background: var(--lavender);
@@ -1490,7 +1493,7 @@ code {
   margin: 18px 0 0;
 }
 select:focus-visible {
-  outline: 3px solid var(--kd-labs-nightRule);
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
 }
 @media(max-width:760px) {

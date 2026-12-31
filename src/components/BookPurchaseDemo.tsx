@@ -230,7 +230,6 @@ export default function BookPurchaseDemo() {
           {STEPS.map((step, i) => {
             const isActive = i === currentStep;
             const isDone = i < currentStep;
-            const isPending = i > currentStep;
 
             return (
               <div
@@ -238,11 +237,7 @@ export default function BookPurchaseDemo() {
                 className={`flex items-start gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 ${
                   isActive
                     ? "bg-gold/[0.08] border border-gold/20"
-                    : isDone
-                      ? "opacity-60"
-                      : isPending
-                        ? "opacity-30"
-                        : ""
+                    : ""
                 }`}
               >
                 <div
@@ -337,7 +332,7 @@ export default function BookPurchaseDemo() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.08, duration: 0.2 }}
                     >
-                      <code className="font-code text-xs text-secondary block whitespace-pre">
+                      <code className="font-code text-xs text-secondary block whitespace-pre-wrap wrap-anywhere">
                         {line || "\u00A0"}
                       </code>
                     </motion.div>
@@ -380,7 +375,7 @@ export default function BookPurchaseDemo() {
               </p>
               <button
                 onClick={executePurchase}
-                className="px-6 py-2.5 bg-gold text-background font-medium text-sm rounded-lg hover:bg-gold-bright hover:shadow-[0_0_30px_rgba(201,162,39,0.3)] transition-all cursor-pointer"
+                className="px-6 py-2.5 bg-gold text-background font-medium text-sm rounded-lg hover:bg-gold-bright transition-all cursor-pointer"
               >
                 Buy the Book (Live Checkout)
               </button>
@@ -393,7 +388,7 @@ export default function BookPurchaseDemo() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-border px-6 py-3 bg-code-bg flex items-center justify-between">
+      <div className="border-t border-border px-6 py-3 bg-code-bg flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <p className="font-mono text-xs text-muted">
           Spec:{" "}
           <a
